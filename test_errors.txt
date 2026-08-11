@@ -1,0 +1,6 @@
+ls >
+cat <
+ls > >
+ls |
+| ls
+echo hi | | cat

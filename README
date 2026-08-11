@@ -1,0 +1,62 @@
+Rayhan Hussain (rsh115)
+Michael Vega (mav208)
+
+Project 3: Custom Unix Shell (mysh)
+
+
+
+Test Plan:
+----------
+
+Our tests were designed to verify correctness, robustness, and error handling of our custom shell. The tests cover command execution, built-in commands, input/output redirection, pipeline behavior, wildcard expansion, batch mode execution, and handling of invalid syntax. 
+
+
+
+Brief overview of all the test programs:
+----------------------------------------
+
+Each test consists of running commands either interactively or through batch files. Successful tests produce expected outputs that match standard Unix behavior, while invalid inputs trigger appropriate error messages without terminating the shell. Batch test files simulate real workloads by executing multiple commands sequentially.
+
+
+
+Description of each of the test categories:
+-------------------------------------------
+
+Basic Commands: Tested standard commands such as `pwd`, `ls`, and `which ls` to verify correct execution of external programs and proper path resolution.
+
+Built-in Commands: Tested `cd`, `pwd`, `which`, and `exit`. Verified that `cd` correctly changes the working directory, `pwd` prints the correct path, `which` locates executables, and `exit` terminates the shell.
+
+Redirection: Tested input and output redirection using commands such as `echo hello > out.txt`, `cat < out.txt`, and `cat < out.txt > out2.txt`. Verified that files are created, overwritten correctly, and contents match expectations.
+
+Pipes: Tested pipeline execution with commands such as `echo hello | cat` and `echo hello | cat | cat`. Verified correct data flow across multiple processes.
+
+Built-ins in Pipes: Tested commands such as `which ls | cat` and `pwd | cat` to ensure built-in commands function properly within pipelines.
+
+Wildcards: Tested wildcard expansion using `ls *.c`, `ls *.txt`, and `ls nosuchpattern*.xyz`. Verified correct expansion of matching files and correct behavior when no matches are found.
+
+Error Handling: Tested invalid syntax cases such as `ls >`, `cat <`, `ls |`, `| ls`, and `echo hi | | cat`. Verified that the shell detects errors before execution, does not execute any part of invalid pipelines, prints appropriate error messages, and continues running.
+
+Batch Mode: Created test files and executed them using `./mysh file.txt` and `cat file.txt | ./mysh`. Verified that commands run sequentially without prompts or welcome messages and produce correct output.
+
+Exit Behavior: Tested `exit` and `echo hi | exit` to verify that the shell terminates correctly both in standalone commands and after pipeline execution.
+
+
+
+Design Notes:
+-------------
+
+The shell is implemented using a loop that reads input either interactively from the terminal or from a file in batch mode. Input is buffered and processed one line at a time to ensure that each command is fully read before execution.
+
+Commands are tokenized and parsed to identify arguments, pipelines, and redirection operators. Pipelines are handled by splitting commands at pipe symbols and creating multiple child processes connected via pipes using `dup2`.
+
+Input and output redirection are implemented by detecting `<` and `>` operators and redirecting file descriptors accordingly before execution.
+
+Built-in commands (`cd`, `pwd`, `which`, and `exit`) are handled separately from external commands. The `cd` command is executed in the parent process when not part of a pipeline or redirection, ensuring that directory changes persist.
+
+Wildcard expansion is implemented by scanning directory entries and matching filenames against patterns containing `*`. Matching results are sorted lexicographically before execution.
+ 
+Error handling is performed before execution to detect invalid syntax, such as empty pipeline commands or malformed redirection. This prevents partial execution of invalid commands.
+
+Batch mode is supported by reading commands from a file or standard input without displaying prompts. The shell exits when the input source is exhausted.
+
+The shell uses standard Unix system calls such as `fork`, `execv`, `pipe`, `dup2`, and `waitpid` to manage process execution and inter-process communication.

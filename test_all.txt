@@ -1,0 +1,22 @@
+pwd
+which ls
+
+echo hello > out.txt
+cat < out.txt
+cat < out.txt > out2.txt
+cat out2.txt
+
+echo hello | cat
+echo hello | cat | cat
+
+which ls | cat
+pwd | cat
+
+ls *.c
+ls nosuchpattern*.xyz
+
+ls >
+cat <
+ls |
+| ls
+echo hi | | cat

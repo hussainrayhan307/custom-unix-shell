@@ -1,0 +1,10 @@
+pwd
+which ls
+echo hello > out.txt
+cat < out.txt
+echo hello | cat
+echo hello | cat | cat
+ls *.c
+ls nosuchpattern*.xyz
+pwd | cat
+which ls | cat

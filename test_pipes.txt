@@ -1,0 +1,4 @@
+echo hello | cat
+echo one two three | cat | cat
+which ls | cat
+pwd | cat
